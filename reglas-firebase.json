@@ -1,0 +1,20 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "calificaciones": {
+      ".read":  "auth != null && auth.token.email == 'karime@gmail.com'",
+      ".write": "auth != null && auth.token.email == 'karime@gmail.com'"
+    },
+
+    "portal": {
+      "fichas": {
+        ".write": "auth != null && auth.token.email == 'karime@gmail.com'",
+        "$codigo": {
+          ".read": "$codigo.length >= 4 && $codigo.length <= 12"
+        }
+      }
+    }
+  }
+}
